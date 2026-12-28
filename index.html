@@ -73,6 +73,23 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 .parking-entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .parking-entry-actions a,.parking-entry-actions button{display:inline-block;text-decoration:none;background:#122b43;border:1px solid #31516f;color:#a8d4ff;border-radius:8px;padding:7px 10px;font-size:11px}
 .parking-entry-actions button{background:transparent;border-color:#68404a;color:#ff9da8}
+
+.fuel-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.fuel-stat{background:#0b1522;border:1px solid #2a4058;border-radius:13px;padding:12px}
+.fuel-stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}
+.fuel-stat strong{font-size:17px}
+.fuel-form{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.fuel-form label{display:flex;flex-direction:column;gap:6px;color:#aebed0;font-size:11px}
+.fuel-form input,.fuel-form textarea{width:100%;min-width:0;background:#091321;border:1px solid #2a4058;border-radius:10px;padding:11px;color:#f4f7fb;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.fuel-full{grid-column:1/-1}
+.fuel-check{display:flex;align-items:center;gap:9px;color:#c0ccda;font-size:12px;grid-column:1/-1}
+.fuel-check input{width:18px;height:18px;accent-color:#168bff}
+.fuel-calculated{grid-column:1/-1;color:#8fc5fa;background:#0b1c2c;border:1px solid #294766;border-radius:10px;padding:10px;font-size:12px}
+.fuel-entry{background:#0b1421;border:1px solid #263a50;border-radius:13px;padding:13px;margin:9px 0}
+.fuel-entry-top{display:flex;justify-content:space-between;gap:10px}
+.fuel-entry strong{font-size:13px}.fuel-entry small{color:#91a1b5;font-size:11px}
+.fuel-entry p{font-size:12px;color:#c0ccda;line-height:1.45;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:360px){.fuel-form{grid-template-columns:1fr}.fuel-full{grid-column:auto}}
 </style></head>
 <body>
 <header><div class="brand"><b>BMW F52 CONTROL</b>VEHICLE COMPANION</div><div class="status">DEMO MODE</div></header>
@@ -84,7 +101,7 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 <div class="gauge-wrap"><div class="gauge"><div class="gauge-inner"><div class="gauge-value">—</div><div class="gauge-unit">км</div></div></div><div class="gauge-label">ЗАПАС ХОДА</div><div class="gauge-state">нет данных</div></div>
 <div class="gauge-wrap"><div class="gauge"><div class="gauge-inner"><div class="gauge-value">—</div><div class="gauge-unit">В</div></div></div><div class="gauge-label">АКБ</div><div class="gauge-state">нет данных</div></div>
 </div></div>
-<div class="tiles"><div class="tile"><div class="ico">🔐</div><h3>Охрана</h3><p>StarLine S96<br>Не подключена</p></div><div class="tile"><div class="ico">🩺</div><h3>Диагностика</h3><p>OBD-II адаптер<br>Не подключён</p></div><div class="tile wide"><div class="ico">🚘</div><h3>Автомобиль</h3><p>BMW 120i • B38 1.5 л • кузов F52 • 2021 год</p></div><button class="tile" data-go="parking" style="text-align:left;color:inherit;font:inherit"><div class="ico">📍</div><h3>Parking Memory</h3><p>Место парковки, фото и заметки</p></button></div>
+<div class="tiles"><div class="tile"><div class="ico">🔐</div><h3>Охрана</h3><p>StarLine S96<br>Не подключена</p></div><div class="tile"><div class="ico">🩺</div><h3>Диагностика</h3><p>OBD-II адаптер<br>Не подключён</p></div><div class="tile wide"><div class="ico">🚘</div><h3>Автомобиль</h3><p>BMW 120i • B38 1.5 л • кузов F52 • 2021 год</p></div><button class="tile" data-go="fuel-log" style="text-align:left;color:inherit;font:inherit"><div class="ico">⛽</div><h3>Журнал заправок</h3><p>Расход, пробег и расходы на топливо</p></button><button class="tile" data-go="parking" style="text-align:left;color:inherit;font:inherit"><div class="ico">📍</div><h3>Parking Memory</h3><p>Место парковки, фото и заметки</p></button></div>
 <div class="note">Демонстрационный интерфейс. Круговые шкалы пока не получают данные от автомобиля. Показания появятся после подключения источников данных.</div></section>
 
 <section id="vehicle" class="section"><h1>Мой BMW</h1><div class="sub">BMW 120i • B38 1.5 л • F52 • 2021</div>
@@ -145,7 +162,7 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 <button class="quick-action" data-go="diagnostics"><span class="qa-icon">⌕</span><span><b>Диагностика</b><small>Ошибки и проверки</small></span></button>
 <button class="quick-action" data-go="trips"><span class="qa-icon">↗</span><span><b>Поездки</b><small>История маршрутов</small></span></button>
 <button class="quick-action" data-go="home"><span class="qa-icon">◉</span><span><b>Приборная панель</b><small>Топливо и показатели</small></span></button>
-<button class="quick-action" data-go="parking"><span class="qa-icon">📍</span><span><b>Место парковки</b><small>Сохранить координаты и фото</small></span></button>
+<button class="quick-action" data-go="fuel-log"><span class="qa-icon">⛽</span><span><b>Журнал заправок</b><small>Расход и стоимость топлива</small></span></button><button class="quick-action" data-go="parking"><span class="qa-icon">📍</span><span><b>Место парковки</b><small>Сохранить координаты и фото</small></span></button>
 </div>
 <p class="note">Изображение автомобиля стилизованное. Быстрые действия открывают разделы приложения; команды управления автомобилем пока не отправляются.</p>
 </section>
@@ -222,6 +239,38 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 <div class="parking-list-head"><h2>Сохранённые места</h2><span class="pill" id="parking-count" style="margin:0">0 МЕСТ</span></div>
 <div id="parking-list"><p class="muted">Сохранённых парковок пока нет.</p></div>
 </div>
+</section>
+
+<section id="fuel-log" class="section"><h1>Журнал заправок</h1><div class="sub">Топливо • пробег • расходы BMW F52</div>
+<div class="panel">
+<h2>Статистика</h2>
+<div class="fuel-stats">
+<div class="fuel-stat"><small>ВСЕГО ЗАПРАВЛЕНО</small><strong id="fuel-total-litres">0 л</strong></div>
+<div class="fuel-stat"><small>ПОТРАЧЕНО</small><strong id="fuel-total-cost">0 ₽</strong></div>
+<div class="fuel-stat"><small>СРЕДНИЙ РАСХОД</small><strong id="fuel-average">—</strong></div>
+<div class="fuel-stat"><small>ЗАПИСЕЙ</small><strong id="fuel-count">0</strong></div>
+</div>
+<p class="muted" id="fuel-average-note">Расход будет рассчитан по двум последовательным заправкам до полного бака.</p>
+</div>
+<div class="panel">
+<h2>Добавить заправку</h2>
+<form id="fuel-form" class="fuel-form">
+<label>Дата<input id="fuel-date" type="date" required></label>
+<label>Пробег, км<input id="fuel-mileage" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 68450" required></label>
+<label>Количество, л<input id="fuel-litres" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="40.5" required></label>
+<label>Цена за литр, ₽<input id="fuel-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Например, 62.50" required></label>
+<div class="fuel-calculated" id="fuel-cost-preview">Сумма заправки: —</div>
+<label class="fuel-full">АЗС<input id="fuel-station" type="text" maxlength="100" placeholder="Название АЗС"></label>
+<label class="fuel-check"><input id="fuel-full-tank" type="checkbox"> Заправка до полного бака</label>
+<label class="fuel-full">Заметка<textarea id="fuel-note" rows="2" maxlength="300" placeholder="Например, тип топлива или комментарий"></textarea></label>
+<button class="service-save fuel-full" type="submit">＋ Сохранить заправку</button>
+</form>
+</div>
+<div class="panel">
+<div class="service-list-head"><h2>История заправок</h2><button type="button" class="service-clear" id="fuel-export">Экспорт CSV</button></div>
+<div id="fuel-list"><p class="muted">Заправок пока нет.</p></div>
+</div>
+<p class="note">Записи хранятся локально в браузере этого iPhone. Данные не поступают из BMW и не синхронизируются с облаком. Средний расход считается только между последовательными отметками «до полного бака» и является ориентировочным.</p>
 </section>
 <section id="trips" class="section"><h1>Поездки</h1><div class="sub">История и статистика</div><div class="panel"><h2>История поездок</h2><p class="muted">Поездок пока нет. История появится после подключения источника данных.</p></div></section>
 </main>
@@ -319,5 +368,62 @@ if(obdForm){
  obdForm.addEventListener('submit',e=>{e.preventDefault();const code=document.getElementById('obd-code').value.trim().toUpperCase();if(!/^[PBCU][0-9A-F]{4}$/.test(code)){alert('Введи корректный код формата P0300, Bxxxx, Cxxxx или Uxxxx.');return}obdRows.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),created:Date.now(),code,status:document.getElementById('obd-status').value,symptom:document.getElementById('obd-symptom').value.trim(),note:document.getElementById('obd-note').value.trim()});try{localStorage.setItem(OBD_KEY,JSON.stringify(obdRows));obdForm.reset();drawObd()}catch(err){alert('Не удалось сохранить журнал OBD-II.')}});
  document.getElementById('obd-export').addEventListener('click',()=>{if(!obdRows.length){alert('Журнал пока пуст.');return}const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lines=[['Дата','Код','Статус','Симптом','Комментарий'].map(q).join(';'),...obdRows.map(x=>[new Date(x.created).toLocaleString('ru-RU'),x.code,x.status,x.symptom,x.note].map(q).join(';'))];const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BMW-F52-OBD-log.csv';a.click();URL.revokeObjectURL(url)});
  drawObd();
+}
+
+const FUEL_KEY='bmwF52ControlFuelLogV1';
+const fuelForm=document.getElementById('fuel-form');
+if(fuelForm){
+ const f=id=>document.getElementById('fuel-'+id);
+ const fuelMoney=n=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n)+' ₽';
+ const fuelNum=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n);
+ const fuelRead=()=>{try{const a=JSON.parse(localStorage.getItem(FUEL_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+ let fuelRows=fuelRead();
+ f('date').value=new Date().toLocaleDateString('en-CA');
+ const fuelSave=()=>{try{localStorage.setItem(FUEL_KEY,JSON.stringify(fuelRows));return true}catch(e){alert('Не удалось сохранить журнал заправок. Проверь свободное место на iPhone.');return false}};
+ const fuelEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fuelCalc=()=>{
+  const litres=Number(f('litres').value),price=Number(f('price').value);
+  f('cost-preview').textContent=Number.isFinite(litres)&&litres>0&&Number.isFinite(price)&&price>=0?'Сумма заправки: '+fuelMoney(litres*price):'Сумма заправки: —';
+ };
+ f('litres').addEventListener('input',fuelCalc);f('price').addEventListener('input',fuelCalc);
+ const fuelConsumption=()=>{
+  const full=[...fuelRows].filter(x=>x.full).sort((a,b)=>a.mileage-b.mileage||a.date.localeCompare(b.date));
+  const values=[];
+  for(let i=1;i<full.length;i++){
+   const distance=full[i].mileage-full[i-1].mileage;
+   if(distance>0&&full[i].litres>0)values.push({litres:full[i].litres,distance,consumption:full[i].litres/distance*100});
+  }
+  if(!values.length)return null;
+  const totalLitres=values.reduce((s,x)=>s+x.litres,0),totalDistance=values.reduce((s,x)=>s+x.distance,0);
+  return {average:totalLitres/totalDistance*100,count:values.length};
+ };
+ const fuelRender=()=>{
+  const totalLitres=fuelRows.reduce((s,x)=>s+x.litres,0),totalCost=fuelRows.reduce((s,x)=>s+x.cost,0),calc=fuelConsumption();
+  f('total-litres').textContent=fuelNum(totalLitres)+' л';f('total-cost').textContent=fuelMoney(totalCost);f('count').textContent=String(fuelRows.length);
+  f('average').textContent=calc?fuelNum(calc.average)+' л/100 км':'—';
+  f('average-note').textContent=calc?'Расчёт по '+calc.count+' интервал(ам) между последовательными полными заправками.':'Нужно минимум две полные заправки с разницей пробега.';
+  const list=f('list');
+  if(!fuelRows.length){list.innerHTML='<p class="muted">Заправок пока нет. Добавь первую запись выше.</p>';return}
+  list.innerHTML=[...fuelRows].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created).map(x=>{
+   const date=new Date(x.date+'T12:00:00').toLocaleDateString('ru-RU');
+   return '<article class="fuel-entry"><div class="fuel-entry-top"><div><strong>'+date+'</strong><br><small>'+new Intl.NumberFormat('ru-RU').format(x.mileage)+' км · '+fuelNum(x.litres)+' л</small></div><strong>'+fuelMoney(x.cost)+'</strong></div><p>'+fuelMoney(x.price)+' / л · '+(x.full?'до полного бака':'неполная заправка')+'</p>'+(x.station?'<p><b>АЗС:</b> '+fuelEsc(x.station)+'</p>':'')+(x.note?'<p>'+fuelEsc(x.note)+'</p>':'')+'<div class="service-entry-actions"><button type="button" class="service-delete" data-fuel-delete="'+fuelEsc(x.id)+'">Удалить запись</button></div></article>'
+  }).join('');
+  list.querySelectorAll('[data-fuel-delete]').forEach(btn=>btn.addEventListener('click',()=>{if(confirm('Удалить эту запись о заправке?')){fuelRows=fuelRows.filter(x=>x.id!==btn.dataset.fuelDelete);if(fuelSave())fuelRender()}}));
+ };
+ fuelForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const date=f('date').value,mileage=Number(f('mileage').value),litres=Number(f('litres').value),price=Number(f('price').value),cost=litres*price;
+  if(!date||!Number.isFinite(mileage)||mileage<0||!Number.isFinite(litres)||litres<=0||!Number.isFinite(price)||price<0||!Number.isFinite(cost)){alert('Проверь дату, пробег, количество топлива и цену за литр.');return}
+  if(fuelRows.some(x=>x.date===date&&x.mileage===mileage&&Math.abs(x.litres-litres)<0.001)){alert('Похоже, такая заправка уже записана.');return}
+  fuelRows.push({id:String(Date.now())+Math.random().toString(36).slice(2,7),created:Date.now(),date,mileage,litres,price,cost,full:f('full-tank').checked,station:f('station').value.trim(),note:f('note').value.trim()});
+  if(fuelSave()){fuelForm.reset();f('date').value=new Date().toLocaleDateString('en-CA');fuelCalc();fuelRender()}
+ });
+ f('export').addEventListener('click',()=>{
+  if(!fuelRows.length){alert('Пока нечего экспортировать.');return}
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['Дата','Пробег, км','Литры','Цена за литр, ₽','Сумма, ₽','Полный бак','АЗС','Заметка'].map(q).join(';'),...fuelRows.map(x=>[x.date,x.mileage,x.litres,x.price,x.cost,x.full?'Да':'Нет',x.station,x.note].map(q).join(';'))];
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BMW-F52-fuel-log.csv';a.click();URL.revokeObjectURL(url);
+ });
+ fuelCalc();fuelRender();
 }
 </script></body></html>
