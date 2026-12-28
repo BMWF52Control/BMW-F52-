@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d15"><meta name="description" content="BMW F52 Control vehicle dashboard">
+<link rel="manifest" href="manifest.webmanifest">
+<title>BMW F52 Control</title>
+<style>
+:root{color-scheme:dark;--bg:#080d15;--panel:#111a27;--line:#223247;--blue:#168bff;--muted:#91a1b5;--white:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#173454 0,transparent 45%),var(--bg);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 22px}.brand{font-size:13px;letter-spacing:2px;color:#a8bdd5}.brand b{color:#fff;font-size:18px;display:block;letter-spacing:1px}.status{font-size:11px;color:#f0bb60;border:1px solid #6b5229;border-radius:20px;padding:7px 10px}
+h1{font-size:25px;margin:6px 0 4px} .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.hero{background:linear-gradient(145deg,#17283c,#0d1521);border:1px solid #2b4058;border-radius:22px;padding:20px;margin-bottom:14px;min-height:180px;position:relative;overflow:hidden}
+.hero:after{content:"BMW";position:absolute;right:12px;bottom:-12px;font-weight:900;font-size:72px;color:#ffffff0b;letter-spacing:-5px}
+.carline{color:#8cbbe8;font-size:12px;letter-spacing:1.5px}.model{font-size:22px;font-weight:700;margin:6px 0 20px}.herofoot{display:flex;gap:22px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:112px}.tile .ico{font-size:20px}.tile h3{font-size:14px;margin:10px 0 4px}.tile p{font-size:12px;color:var(--muted);margin:0}.wide{grid-column:1/-1;min-height:88px}
+.section{display:none}.section.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}.panel h2{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.pill{display:inline-block;border:1px solid #31516f;color:#9ecfff;border-radius:20px;padding:6px 10px;font-size:11px;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b121eF2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
+nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px}nav button span{display:block;font-size:19px;margin-bottom:4px}nav button.active{color:#58aaff}
+.note{font-size:11px;color:#d7ad65;line-height:1.45;margin-top:12px}
+</style></head>
+<body>
+<header><div class="brand"><b>BMW F52 CONTROL</b>VEHICLE COMPANION</div><div class="status">DEMO MODE</div></header>
+<main>
+<section id="home" class="section active"><h1>Мой автомобиль</h1><div class="sub">Сводка состояния автомобиля</div>
+<div class="hero"><div class="carline">BMW • F52 • 2021</div><div class="model">120i</div><div class="herofoot"><div class="metric"><small>ТОПЛИВО</small><strong>— %</strong></div><div class="metric"><small>ЗАПАС ХОДА</small><strong>— км</strong></div><div class="metric"><small>АКБ</small><strong>— В</strong></div></div></div>
+<div class="grid"><div class="tile"><div class="ico">⛽</div><h3>Топливо</h3><p>Нет данных автомобиля</p></div><div class="tile"><div class="ico">🛣️</div><h3>Запас хода</h3><p>Ожидание подключения</p></div><div class="tile"><div class="ico">🔋</div><h3>Аккумулятор</h3><p>Нет данных автомобиля</p></div><div class="tile"><div class="ico">🔐</div><h3>Охрана</h3><p>StarLine S96 • не подключена</p></div><div class="tile wide"><div class="ico">🩺</div><h3>Диагностика</h3><p>OBD-II адаптер пока не подключён</p></div></div>
+<div class="note">Демонстрационный интерфейс. Значения не считываются с автомобиля и не являются реальной диагностикой.</div></section>
+<section id="alarm" class="section"><h1>StarLine</h1><div class="sub">Система охраны автомобиля</div><div class="panel"><h2>StarLine S96</h2><p class="muted">Интеграция ожидает доступ к StarLine Open API и выдачу AppId / Secret.</p><span class="pill">НЕ ПОДКЛЮЧЕНО</span></div><div class="panel"><h2>Команды охраны</h2><p class="muted">Управление постановкой и снятием с охраны станет доступно после безопасного подключения API.</p></div></section>
+<section id="diagnostics" class="section"><h1>Диагностика</h1><div class="sub">Ошибки и состояние систем</div><div class="panel"><h2>OBD-II</h2><p class="muted">Адаптер не выбран. Считывание кодов неисправностей пока недоступно.</p><span class="pill">ОЖИДАЕТ АДАПТЕР</span></div><div class="panel"><h2>Посторонние шумы</h2><p class="muted">Для анализа звука потребуется запись аудио и отдельная процедура проверки. Приложение пока не может самостоятельно определить неисправность по шуму.</p></div></section>
+<section id="trips" class="section"><h1>Поездки</h1><div class="sub">История и статистика</div><div class="panel"><h2>История поездок</h2><p class="muted">Поездок пока нет. История появится после подключения источника данных.</p></div></section>
+</main>
+<nav><button class="active" data-page="home"><span>⌂</span>Главная</button><button data-page="alarm"><span>◈</span>StarLine</button><button data-page="diagnostics"><span>⌕</span>Диагностика</button><button data-page="trips"><span>↗</span>Поездки</button></nav>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];buttons.forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.page));buttons.forEach(x=>x.classList.toggle('active',x===b));window.scrollTo(0,0)}));
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script></body></html>
