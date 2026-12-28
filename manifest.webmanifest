@@ -1,0 +1,11 @@
+{
+  "name": "BMW F52 Control",
+  "short_name": "BMW Control",
+  "description": "Vehicle companion for BMW F52 120i",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d15",
+  "theme_color": "#080d15",
+  "lang": "ru"
+}
