@@ -90,6 +90,25 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 .fuel-entry strong{font-size:13px}.fuel-entry small{color:#91a1b5;font-size:11px}
 .fuel-entry p{font-size:12px;color:#c0ccda;line-height:1.45;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:360px){.fuel-form{grid-template-columns:1fr}.fuel-full{grid-column:auto}}
+
+.maint-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
+.maint-stat{background:#0b1522;border:1px solid #2a4058;border-radius:12px;padding:11px}
+.maint-stat small{display:block;color:var(--muted);font-size:9px;margin-bottom:6px}
+.maint-stat strong{font-size:18px}
+.maint-form{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.maint-form label{display:flex;flex-direction:column;gap:6px;color:#aebed0;font-size:11px}
+.maint-form input,.maint-form textarea{width:100%;min-width:0;background:#091321;border:1px solid #2a4058;border-radius:10px;padding:11px;color:#f4f7fb;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.maint-full{grid-column:1/-1}
+.maint-entry{background:#0b1421;border:1px solid #263a50;border-radius:13px;padding:13px;margin:9px 0}
+.maint-entry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.maint-entry strong{font-size:13px}.maint-entry small{color:#91a1b5;font-size:11px}
+.maint-entry p{font-size:12px;color:#c0ccda;line-height:1.45;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.maint-status{font-size:10px;border:1px solid #31516f;color:#9ecfff;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.maint-status.overdue{border-color:#75414a;color:#ff9da8}.maint-status.soon{border-color:#765b2e;color:#f0c77b}.maint-status.done{border-color:#315d4a;color:#8ee0ad}
+.maint-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:11px}
+.maint-actions button{background:#122b43;border:1px solid #31516f;color:#a8d4ff;border-radius:8px;padding:7px 10px;font-size:11px}
+.maint-actions .maint-delete{background:transparent;border-color:#68404a;color:#ff9da8}
+@media(max-width:360px){.maint-form{grid-template-columns:1fr}.maint-full{grid-column:auto}.maint-stats{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
 <header><div class="brand"><b>BMW F52 CONTROL</b>VEHICLE COMPANION</div><div class="status">DEMO MODE</div></header>
@@ -101,7 +120,7 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 <div class="gauge-wrap"><div class="gauge"><div class="gauge-inner"><div class="gauge-value">—</div><div class="gauge-unit">км</div></div></div><div class="gauge-label">ЗАПАС ХОДА</div><div class="gauge-state">нет данных</div></div>
 <div class="gauge-wrap"><div class="gauge"><div class="gauge-inner"><div class="gauge-value">—</div><div class="gauge-unit">В</div></div></div><div class="gauge-label">АКБ</div><div class="gauge-state">нет данных</div></div>
 </div></div>
-<div class="tiles"><div class="tile"><div class="ico">🔐</div><h3>Охрана</h3><p>StarLine S96<br>Не подключена</p></div><div class="tile"><div class="ico">🩺</div><h3>Диагностика</h3><p>OBD-II адаптер<br>Не подключён</p></div><div class="tile wide"><div class="ico">🚘</div><h3>Автомобиль</h3><p>BMW 120i • B38 1.5 л • кузов F52 • 2021 год</p></div><button class="tile" data-go="fuel-log" style="text-align:left;color:inherit;font:inherit"><div class="ico">⛽</div><h3>Журнал заправок</h3><p>Расход, пробег и расходы на топливо</p></button><button class="tile" data-go="parking" style="text-align:left;color:inherit;font:inherit"><div class="ico">📍</div><h3>Parking Memory</h3><p>Место парковки, фото и заметки</p></button></div>
+<div class="tiles"><div class="tile"><div class="ico">🔐</div><h3>Охрана</h3><p>StarLine S96<br>Не подключена</p></div><div class="tile"><div class="ico">🩺</div><h3>Диагностика</h3><p>OBD-II адаптер<br>Не подключён</p></div><div class="tile wide"><div class="ico">🚘</div><h3>Автомобиль</h3><p>BMW 120i • B38 1.5 л • кузов F52 • 2021 год</p></div><button class="tile" data-go="maintenance-plan" style="text-align:left;color:inherit;font:inherit"><div class="ico">🛠️</div><h3>План обслуживания</h3><p>Напоминания по пробегу и дате</p></button><button class="tile" data-go="fuel-log" style="text-align:left;color:inherit;font:inherit"><div class="ico">⛽</div><h3>Журнал заправок</h3><p>Расход, пробег и расходы на топливо</p></button><button class="tile" data-go="parking" style="text-align:left;color:inherit;font:inherit"><div class="ico">📍</div><h3>Parking Memory</h3><p>Место парковки, фото и заметки</p></button></div>
 <div class="note">Демонстрационный интерфейс. Круговые шкалы пока не получают данные от автомобиля. Показания появятся после подключения источников данных.</div></section>
 
 <section id="vehicle" class="section"><h1>Мой BMW</h1><div class="sub">BMW 120i • B38 1.5 л • F52 • 2021</div>
@@ -162,7 +181,7 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 <button class="quick-action" data-go="diagnostics"><span class="qa-icon">⌕</span><span><b>Диагностика</b><small>Ошибки и проверки</small></span></button>
 <button class="quick-action" data-go="trips"><span class="qa-icon">↗</span><span><b>Поездки</b><small>История маршрутов</small></span></button>
 <button class="quick-action" data-go="home"><span class="qa-icon">◉</span><span><b>Приборная панель</b><small>Топливо и показатели</small></span></button>
-<button class="quick-action" data-go="fuel-log"><span class="qa-icon">⛽</span><span><b>Журнал заправок</b><small>Расход и стоимость топлива</small></span></button><button class="quick-action" data-go="parking"><span class="qa-icon">📍</span><span><b>Место парковки</b><small>Сохранить координаты и фото</small></span></button>
+<button class="quick-action" data-go="maintenance-plan"><span class="qa-icon">🛠</span><span><b>План обслуживания</b><small>Контроль сроков и пробега</small></span></button><button class="quick-action" data-go="fuel-log"><span class="qa-icon">⛽</span><span><b>Журнал заправок</b><small>Расход и стоимость топлива</small></span></button><button class="quick-action" data-go="parking"><span class="qa-icon">📍</span><span><b>Место парковки</b><small>Сохранить координаты и фото</small></span></button>
 </div>
 <p class="note">Изображение автомобиля стилизованное. Быстрые действия открывают разделы приложения; команды управления автомобилем пока не отправляются.</p>
 </section>
@@ -271,6 +290,20 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 <div id="fuel-list"><p class="muted">Заправок пока нет.</p></div>
 </div>
 <p class="note">Записи хранятся локально в браузере этого iPhone. Данные не поступают из BMW и не синхронизируются с облаком. Средний расход считается только между последовательными отметками «до полного бака» и является ориентировочным.</p>
+</section>
+
+<section id="maintenance-plan" class="section"><h1>План обслуживания</h1><div class="sub">Напоминания по пробегу и календарю</div>
+<div class="panel"><h2>Текущий пробег</h2><p class="muted">Укажи актуальный пробег вручную. Он используется для расчёта статусов напоминаний.</p><div class="maint-form"><label class="maint-full">Пробег автомобиля, км<input id="maint-current-mileage" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 68500"></label><button class="service-save maint-full" id="maint-save-mileage" type="button">Сохранить пробег</button></div></div>
+<div class="panel"><h2>Контроль обслуживания</h2><div class="maint-stats"><div class="maint-stat"><small>ВСЕГО ЗАДАЧ</small><strong id="maint-count">0</strong></div><div class="maint-stat"><small>СКОРО</small><strong id="maint-soon">0</strong></div><div class="maint-stat"><small>ПРОСРОЧЕНО</small><strong id="maint-overdue">0</strong></div></div><p class="muted" id="maint-summary">Добавь первое напоминание ниже.</p></div>
+<div class="panel"><h2>Добавить напоминание</h2><form id="maint-form" class="maint-form">
+<label class="maint-full">Что нужно сделать<input id="maint-task" type="text" maxlength="100" placeholder="Например, заменить моторное масло" required></label>
+<label>К какому пробегу, км<input id="maint-due-mileage" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 75000"></label>
+<label>К какой дате<input id="maint-due-date" type="date"></label>
+<label class="maint-full">Комментарий<textarea id="maint-note" rows="2" maxlength="300" placeholder="Дополнительная информация"></textarea></label>
+<button class="service-save maint-full" type="submit">＋ Добавить напоминание</button>
+</form><p class="muted">Можно указать пробег, дату или оба условия. Интервалы выбираешь самостоятельно по регламенту и истории своего автомобиля.</p></div>
+<div class="panel"><div class="service-list-head"><h2>Мои напоминания</h2><button type="button" class="service-clear" id="maint-export">Экспорт CSV</button></div><div id="maint-list"><p class="muted">Напоминаний пока нет.</p></div></div>
+<p class="note">Это локальный планировщик, а не официальный регламент BMW. Приложение не считывает пробег автоматически и пока не отправляет push-уведомления. Данные хранятся на этом iPhone.</p>
 </section>
 <section id="trips" class="section"><h1>Поездки</h1><div class="sub">История и статистика</div><div class="panel"><h2>История поездок</h2><p class="muted">Поездок пока нет. История появится после подключения источника данных.</p></div></section>
 </main>
@@ -425,5 +458,61 @@ if(fuelForm){
   const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BMW-F52-fuel-log.csv';a.click();URL.revokeObjectURL(url);
  });
  fuelCalc();fuelRender();
+}
+
+const MAINT_KEY='bmwF52ControlMaintenancePlanV1';
+const maintForm=document.getElementById('maint-form');
+if(maintForm){
+ const m=id=>document.getElementById('maint-'+id);
+ const maintRead=()=>{try{const a=JSON.parse(localStorage.getItem(MAINT_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+ let maintRows=maintRead(),currentMileage=Number(localStorage.getItem('bmwF52ControlCurrentMileageV1')||0);
+ m('current-mileage').value=currentMileage||'';
+ const maintSave=()=>{try{localStorage.setItem(MAINT_KEY,JSON.stringify(maintRows));return true}catch(e){alert('Не удалось сохранить план обслуживания.');return false}};
+ const maintEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const maintState=x=>{
+  if(x.completed)return {label:'Выполнено',cls:'done',rank:3};
+  const today=new Date().toISOString().slice(0,10),dueDate=!!x.date&&x.date<=today,dueKm=Number.isFinite(x.mileage)&&x.mileage>0&&currentMileage>=x.mileage;
+  if(dueDate||dueKm)return {label:'Просрочено',cls:'overdue',rank:0};
+  const soonDate=!!x.date&&((new Date(x.date+'T00:00:00')-new Date(today+'T00:00:00'))/86400000)<=30;
+  const soonKm=Number.isFinite(x.mileage)&&x.mileage>0&&currentMileage>0&&x.mileage-currentMileage<=500;
+  if(soonDate||soonKm)return {label:'Скоро',cls:'soon',rank:1};
+  return {label:'Запланировано',cls:'',rank:2};
+ };
+ const maintRender=()=>{
+  const active=maintRows.filter(x=>!x.completed),overdue=active.filter(x=>maintState(x).rank===0).length,soon=active.filter(x=>maintState(x).rank===1).length;
+  m('count').textContent=String(maintRows.length);m('soon').textContent=String(soon);m('overdue').textContent=String(overdue);
+  m('summary').textContent=currentMileage?'Текущий пробег: '+new Intl.NumberFormat('ru-RU').format(currentMileage)+' км. Статусы обновляются при изменении пробега.':'Укажи текущий пробег, чтобы контролировать задачи по километражу.';
+  const list=m('list');
+  if(!maintRows.length){list.innerHTML='<p class="muted">Напоминаний пока нет. Добавь плановую работу выше.</p>';return}
+  list.innerHTML=[...maintRows].sort((a,b)=>maintState(a).rank-maintState(b).rank||(a.date||'9999').localeCompare(b.date||'9999')||(a.mileage||Infinity)-(b.mileage||Infinity)).map(x=>{
+   const s=maintState(x),due=[];
+   if(x.mileage)due.push('до '+new Intl.NumberFormat('ru-RU').format(x.mileage)+' км');
+   if(x.date)due.push('до '+new Date(x.date+'T12:00:00').toLocaleDateString('ru-RU'));
+   return '<article class="maint-entry"><div class="maint-entry-top"><div><strong>'+maintEsc(x.task)+'</strong><br><small>'+ (due.length?due.join(' · '):'Срок не задан')+'</small></div><span class="maint-status '+s.cls+'">'+s.label+'</span></div>'+(x.note?'<p>'+maintEsc(x.note)+'</p>':'')+(x.completedAt?'<p><small>Отмечено выполненным: '+new Date(x.completedAt).toLocaleDateString('ru-RU')+'</small></p>':'')+'<div class="maint-actions">'+(!x.completed?'<button type="button" data-maint-done="'+x.id+'">Отметить выполненным</button>':'<button type="button" data-maint-reopen="'+x.id+'">Вернуть в план</button>')+'<button type="button" class="maint-delete" data-maint-delete="'+x.id+'">Удалить</button></div></article>'
+  }).join('');
+  list.querySelectorAll('[data-maint-done]').forEach(b=>b.addEventListener('click',()=>{const x=maintRows.find(y=>y.id===b.dataset.maintDone);if(x){x.completed=true;x.completedAt=new Date().toISOString();if(maintSave())maintRender()}}));
+  list.querySelectorAll('[data-maint-reopen]').forEach(b=>b.addEventListener('click',()=>{const x=maintRows.find(y=>y.id===b.dataset.maintReopen);if(x){x.completed=false;x.completedAt='';if(maintSave())maintRender()}}));
+  list.querySelectorAll('[data-maint-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Удалить это напоминание?')){maintRows=maintRows.filter(x=>x.id!==b.dataset.maintDelete);if(maintSave())maintRender()}}));
+ };
+ m('save-mileage').addEventListener('click',()=>{
+  const v=m('current-mileage').value;
+  if(v===''||!Number.isFinite(Number(v))||Number(v)<0){alert('Введи корректный текущий пробег.');return}
+  currentMileage=Number(v);
+  try{localStorage.setItem('bmwF52ControlCurrentMileageV1',String(currentMileage));maintRender()}catch(e){alert('Не удалось сохранить пробег.')}
+ });
+ maintForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const task=m('task').value.trim(),km=m('due-mileage').value===''?null:Number(m('due-mileage').value),date=m('due-date').value;
+  if(!task||((km===null||!Number.isFinite(km)||km<0)&&!date)){alert('Укажи задачу и хотя бы один срок: пробег или дату.');return}
+  maintRows.push({id:String(Date.now())+Math.random().toString(36).slice(2,7),task,mileage:km,date,note:m('note').value.trim(),completed:false,completedAt:''});
+  if(maintSave()){maintForm.reset();maintRender()}
+ });
+ m('export').addEventListener('click',()=>{
+  if(!maintRows.length){alert('План пока пуст.');return}
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['Задача','Срок по пробегу, км','Срок по дате','Статус','Комментарий'].map(q).join(';'),...maintRows.map(x=>[x.task,x.mileage??'',x.date,maintState(x).label,x.note].map(q).join(';'))];
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BMW-F52-maintenance-plan.csv';a.click();URL.revokeObjectURL(url);
+ });
+ maintRender();
 }
 </script></body></html>
