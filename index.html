@@ -91,18 +91,30 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 <h2 style="font-size:16px;margin:20px 2px 10px">Быстрые действия</h2>
 <div class="quick-actions">
 <button class="quick-action" data-go="alarm"><span class="qa-icon">🔐</span><span><b>Охрана StarLine</b><small>Открыть управление</small></span></button>
-<button class="quick-action" data-go="diagnostics"><span class="qa-icon">⌕</span><span><b>Диагностика</b><small>Ошибки и проверки</small></span></button>
+<button class="quick-action" data-go="health"><span class="qa-icon">♥</span><span><b>Здоровье BMW</b><small>Состояние систем</small></span></button>\n<button class="quick-action" data-go="diagnostics"><span class="qa-icon">⌕</span><span><b>Диагностика</b><small>Ошибки и проверки</small></span></button>
 <button class="quick-action" data-go="trips"><span class="qa-icon">↗</span><span><b>Поездки</b><small>История маршрутов</small></span></button>
 <button class="quick-action" data-go="home"><span class="qa-icon">◉</span><span><b>Приборная панель</b><small>Топливо и показатели</small></span></button>
 </div>
 <p class="note">Изображение автомобиля стилизованное. Быстрые действия открывают разделы приложения; команды управления автомобилем пока не отправляются.</p>
 </section>
 
-<section id="alarm" class="section"><h1>StarLine</h1><div class="sub">Система охраны автомобиля</div><div class="panel"><h2>StarLine S96</h2><p class="muted">Интеграция ожидает доступ к StarLine Open API и выдачу AppId / Secret.</p><span class="pill">НЕ ПОДКЛЮЧЕНО</span></div><div class="panel"><h2>Команды охраны</h2><p class="muted">Управление постановкой и снятием с охраны станет доступно после безопасного подключения API.</p></div></section>
+
+<section id="health" class="section"><h1>Здоровье BMW</h1><div class="sub">Центр состояния • BMW 120i F52</div>
+<div class="panel" style="background:linear-gradient(145deg,#172b40,#101a27);border-color:#31516f">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-size:11px;color:#91bde5;letter-spacing:1.2px">BMW HEALTH STATUS</div><div style="font-size:25px;font-weight:750;margin-top:7px">Ожидает данных</div></div><div style="width:66px;height:66px;border:5px solid #34516e;border-radius:50%;display:grid;place-items:center;color:#8fbce5;font-size:23px">—</div></div>
+<p class="muted" style="margin:12px 0 0">Индекс здоровья появится после подключения диагностики и заполнения истории обслуживания. Сейчас оценка не рассчитывается.</p>
+</div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Электросистема и АКБ</h2><span class="pill" style="margin:0">НЕТ ДАННЫХ</span></div><p class="muted">Напряжение, динамика заряда и признаки разряда будут доступны после подключения совместимого источника данных.</p></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Двигатель и системы</h2><span class="pill" style="margin:0">OBD-II</span></div><p class="muted">Считывание кодов неисправностей, параметры двигателя и их расшифровка появятся после выбора и подключения OBD-II адаптера.</p></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Обслуживание BMW</h2><span class="pill" style="margin:0">НЕ ЗАПОЛНЕНО</span></div><p class="muted">Здесь будет персональная история ТО: дата, пробег, работы, запчасти и расходы. Напоминания будут рассчитываться по внесённым записям.</p></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Контроль посторонних шумов</h2><span class="pill" style="margin:0">ПРОТОТИП</span></div><p class="muted">Планируемый модуль анализа аудиозаписи. Он сможет предложить возможные направления проверки, но не заменит осмотр и профессиональную диагностику.</p></div>
+<p class="note">Важно: сейчас это интерфейс будущего модуля. Он не подключён к блокам BMW, не считывает реальные параметры и не определяет неисправности.</p>
+</section>
+\n<section id="alarm" class="section"><h1>StarLine</h1><div class="sub">Система охраны автомобиля</div><div class="panel"><h2>StarLine S96</h2><p class="muted">Интеграция ожидает доступ к StarLine Open API и выдачу AppId / Secret.</p><span class="pill">НЕ ПОДКЛЮЧЕНО</span></div><div class="panel"><h2>Команды охраны</h2><p class="muted">Управление постановкой и снятием с охраны станет доступно после безопасного подключения API.</p></div></section>
 <section id="diagnostics" class="section"><h1>Диагностика</h1><div class="sub">Ошибки и состояние систем</div><div class="panel"><h2>OBD-II</h2><p class="muted">Адаптер не выбран. Считывание кодов неисправностей пока недоступно.</p><span class="pill">ОЖИДАЕТ АДАПТЕР</span></div><div class="panel"><h2>Посторонние шумы</h2><p class="muted">Для анализа звука потребуется запись аудио и отдельная процедура проверки. Приложение пока не может самостоятельно определить неисправность по шуму.</p></div></section>
 <section id="trips" class="section"><h1>Поездки</h1><div class="sub">История и статистика</div><div class="panel"><h2>История поездок</h2><p class="muted">Поездок пока нет. История появится после подключения источника данных.</p></div></section>
 </main>
-<nav><button class="active" data-page="home"><span>⌂</span>Главная</button><button data-page="vehicle"><span>🚘</span>Авто</button><button data-page="alarm"><span>◈</span>StarLine</button><button data-page="diagnostics"><span>⌕</span>Диагностика</button><button data-page="trips"><span>↗</span>Поездки</button></nav>
+<nav><button class="active" data-page="home"><span>⌂</span>Главная</button><button data-page="vehicle"><span>🚘</span>Авто</button><button data-page="health"><span>♥</span>Здоровье</button><button data-page="alarm"><span>◈</span>StarLine</button><button data-page="diagnostics"><span>⌕</span>Диагностика</button><button data-page="trips"><span>↗</span>Поездки</button></nav>
 <script>
 const buttons=[...document.querySelectorAll('nav button')];
 function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));buttons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
