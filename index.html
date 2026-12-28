@@ -181,7 +181,28 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 </section>
 
 <section id="alarm" class="section"><h1>StarLine</h1><div class="sub">Система охраны автомобиля</div><div class="panel"><h2>StarLine S96</h2><p class="muted">Интеграция ожидает доступ к StarLine Open API и выдачу AppId / Secret.</p><span class="pill">НЕ ПОДКЛЮЧЕНО</span></div><div class="panel"><h2>Команды охраны</h2><p class="muted">Управление постановкой и снятием с охраны станет доступно после безопасного подключения API.</p></div></section>
-<section id="diagnostics" class="section"><h1>Диагностика</h1><div class="sub">Ошибки и состояние систем</div><div class="panel"><h2>OBD-II</h2><p class="muted">Адаптер не выбран. Считывание кодов неисправностей пока недоступно.</p><span class="pill">ОЖИДАЕТ АДАПТЕР</span></div><div class="panel"><h2>Посторонние шумы</h2><p class="muted">Для анализа звука потребуется запись аудио и отдельная процедура проверки. Приложение пока не может самостоятельно определить неисправность по шуму.</p></div></section>
+<section id="diagnostics" class="section"><h1>Диагностика BMW</h1><div class="sub">OBD-II • журнал неисправностей • B38 1.5 л</div>
+<div class="panel" style="background:linear-gradient(145deg,#172b40,#101a27);border-color:#31516f">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Подключение OBD-II</h2><span class="pill" id="obd-state" style="margin:0">АДАПТЕР НЕ ВЫБРАН</span></div>
+<p class="muted">Реальное считывание данных пока не подключено. Этот раздел поможет вести журнал ошибок до выбора совместимого адаптера.</p>
+<div class="vehicle-specs"><div class="spec"><small>АВТОМОБИЛЬ</small><strong>BMW F52</strong></div><div class="spec"><small>ДВИГАТЕЛЬ</small><strong>B38 • 1.5 л</strong></div><div class="spec"><small>ПРОТОКОЛ</small><strong>OBD-II</strong></div><div class="spec"><small>СОЕДИНЕНИЕ</small><strong>Не настроено</strong></div></div>
+<p class="note">Важно для iPhone: обычная PWA в Safari не может напрямую подключаться к большинству Bluetooth Classic OBD-II адаптеров. Перед покупкой нужно выбрать адаптер с совместимым способом связи и приложением/мостом. Не покупай адаптер только по надписи «Bluetooth OBD2».</p>
+</div>
+<div class="panel"><h2>Добавить код неисправности</h2><p class="muted">Введи код с диагностического сканера, например P0300. Не знаешь код — сохрани симптом в заметках.</p>
+<form id="obd-form" class="service-form">
+<label>Код ошибки<input id="obd-code" type="text" maxlength="8" autocapitalize="characters" placeholder="P0300" pattern="[PBCU][0-9A-Fa-f]{4}" required></label>
+<label>Статус<select id="obd-status"><option value="Активная">Активная</option><option value="Сохранённая">Сохранённая</option><option value="Ожидающая">Ожидающая</option><option value="Устранена">Устранена</option></select></label>
+<label class="service-full">Симптом / описание<input id="obd-symptom" type="text" maxlength="140" placeholder="Например, двигатель работает неровно"></label>
+<label class="service-full">Комментарий<textarea id="obd-note" rows="2" maxlength="350" placeholder="Когда появилась ошибка, условия, что проверяли"></textarea></label>
+<button class="service-save" type="submit">＋ Сохранить код</button>
+</form>
+<div class="service-list-head"><h3>Журнал ошибок</h3><button type="button" class="service-clear" id="obd-export">Экспорт CSV</button></div>
+<div id="obd-list"><p class="muted">Ошибок пока нет. Это не означает, что автомобиль исправен — сканирование ещё не выполнялось.</p></div>
+</div>
+<div class="panel"><h2>Перед подключением адаптера</h2><ul class="muted" style="padding-left:19px;line-height:1.7"><li>Проверить поддержку iOS и BMW.</li><li>Уточнить поддержку чтения блоков двигателя и других модулей, а не только стандартных OBD-II кодов.</li><li>Проверить работу с приложениями для BMW и доступность нужных функций.</li><li>Не стирать ошибки до сохранения кодов и freeze-frame данных.</li></ul></div>
+<div class="panel"><h2>Посторонние шумы</h2><p class="muted">Для анализа потребуется аудиозапись и отдельный алгоритм проверки. Приложение пока не может достоверно определить неисправность по шуму.</p></div>
+<p class="note">Записи журнала хранятся локально на этом устройстве. Код ошибки сам по себе не подтверждает поломку конкретной детали. Перед ремонтом нужна проверка причины.</p>
+</section>
 <section id="parking" class="section"><h1>Parking Memory</h1><div class="sub">Сохраняй место, где оставил BMW</div>
 <div class="panel">
 <h2>Новая парковка</h2>
@@ -281,4 +302,22 @@ document.getElementById('parking-save')?.addEventListener('click',async()=>{
  try{await parkingRequest('readwrite','put',{id:String(Date.now())+Math.random().toString(36).slice(2,6),created:Date.now(),title,note,coords:parkingCoords,photo:parkingPhotoData});document.getElementById('parking-title').value='';document.getElementById('parking-note').value='';parkingPhoto.value='';parkingPhotoData='';parkingPreview.hidden=true;parkingPreview.innerHTML='';parkingCoords=null;parkingStatus.textContent='Местоположение ещё не определено';await renderParking()}catch(e){alert('Не удалось сохранить парковку. Возможно, не хватает места в хранилище iPhone.')}finally{btn.disabled=false;btn.textContent='＋ Сохранить парковку'}
 });
 renderParking();
+
+const OBD_KEY='bmwF52ControlObdLogV1';
+const obdForm=document.getElementById('obd-form');
+if(obdForm){
+ const obdGet=()=>{try{const x=JSON.parse(localStorage.getItem(OBD_KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}};
+ let obdRows=obdGet();
+ const escObd=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const drawObd=()=>{
+  const el=document.getElementById('obd-list');
+  if(!obdRows.length){el.innerHTML='<p class="muted">Ошибок пока нет. Это не означает, что автомобиль исправен — сканирование ещё не выполнялось.</p>';return}
+  el.innerHTML=[...obdRows].sort((a,b)=>b.created-a.created).map(x=>'<article class="service-entry"><div class="service-entry-top"><div><strong>'+escObd(x.code)+'</strong><br><small>'+new Date(x.created).toLocaleString('ru-RU')+'</small></div><span class="pill" style="margin:0">'+escObd(x.status)+'</span></div>'+(x.symptom?'<p>'+escObd(x.symptom)+'</p>':'')+(x.note?'<p>'+escObd(x.note)+'</p>':'')+'<div class="service-entry-actions"><button type="button" class="service-delete" data-obd-delete="'+x.id+'">Удалить</button></div></article>').join('');
+  el.querySelectorAll('[data-obd-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Удалить запись об ошибке?')){obdRows=obdRows.filter(x=>x.id!==b.dataset.obdDelete);saveObd()}}));
+ };
+ const saveObd=()=>{try{localStorage.setItem(OBD_KEY,JSON.stringify(obdRows));drawObd()}catch(e){alert('Не удалось сохранить журнал OBD-II.')}};
+ obdForm.addEventListener('submit',e=>{e.preventDefault();const code=document.getElementById('obd-code').value.trim().toUpperCase();if(!/^[PBCU][0-9A-F]{4}$/.test(code)){alert('Введи корректный код формата P0300, Bxxxx, Cxxxx или Uxxxx.');return}obdRows.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),created:Date.now(),code,status:document.getElementById('obd-status').value,symptom:document.getElementById('obd-symptom').value.trim(),note:document.getElementById('obd-note').value.trim()});try{localStorage.setItem(OBD_KEY,JSON.stringify(obdRows));obdForm.reset();drawObd()}catch(err){alert('Не удалось сохранить журнал OBD-II.')}});
+ document.getElementById('obd-export').addEventListener('click',()=>{if(!obdRows.length){alert('Журнал пока пуст.');return}const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lines=[['Дата','Код','Статус','Симптом','Комментарий'].map(q).join(';'),...obdRows.map(x=>[new Date(x.created).toLocaleString('ru-RU'),x.code,x.status,x.symptom,x.note].map(q).join(';'))];const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BMW-F52-OBD-log.csv';a.click();URL.revokeObjectURL(url)});
+ drawObd();
+}
 </script></body></html>
