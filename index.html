@@ -700,3 +700,6 @@ const refresh=async()=>{buildRows();try{const places=await getAll('bmwF52Parking
 try{const clips=await getAll('BMWF52EngineAudio','clips');clips.forEach(x=>rows.push({type:'audio',label:'Аудиозапись',title:[x.condition,x.location].filter(Boolean).join(' · ')||'Звук двигателя',stamp:Date.parse(x.date||'')||0,detail:x.note||'Сохранённая аудиозапись',section:'engine-audio'}))}catch(e){status.textContent='Не удалось прочитать аудиозаписи.'}
 render()};
 filter.addEventListener('change',render);period.addEventListener('change',render);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('storage',refresh);refresh();})();
+</script>
+</body>
+</html>
