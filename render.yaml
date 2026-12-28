@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: bmw-f52-control-auth
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: SMSRU_API_ID
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGIN
+        value: https://bmwf52control.github.io
