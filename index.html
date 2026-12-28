@@ -19,8 +19,8 @@ h1{font-size:25px;margin:6px 0 4px}.sub{color:var(--muted);font-size:13px;margin
 .gauge-inner{position:relative;z-index:1}.gauge-value{font-size:clamp(17px,5vw,23px);font-weight:750;letter-spacing:-.7px}.gauge-unit{font-size:10px;color:#9eb3ca;margin-top:1px}.gauge-label{font-size:11px;color:#c5d3e2;font-weight:650;letter-spacing:.5px}.gauge-state{font-size:9px;color:#8396ac;margin-top:3px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:108px}.tile .ico{font-size:20px}.tile h3{font-size:14px;margin:9px 0 4px}.tile p{font-size:12px;color:var(--muted);margin:0;line-height:1.4}.wide{grid-column:1/-1;min-height:86px}
 .section{display:none}.section.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}.panel h2{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.pill{display:inline-block;border:1px solid #31516f;color:#9ecfff;border-radius:20px;padding:6px 10px;font-size:11px;margin-top:8px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0b121ef2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
-nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px}nav button span{display:block;font-size:19px;margin-bottom:4px}nav button.active{color:#58aaff}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b121ef2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);z-index:20}
+nav button{background:none;border:0;color:#8495aa;font-size:11px;padding:6px 4px;min-width:0}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:#58aaff}
 .note{font-size:11px;color:#d7ad65;line-height:1.45;margin:13px 2px 2px}
 @media(min-width:520px){.gauges{max-width:440px;margin:auto}.gauge{width:112px;height:112px}.hero{padding:24px}.tiles{gap:14px}}
 
@@ -130,7 +130,7 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 <div class="gauge-wrap"><div class="gauge"><div class="gauge-inner"><div class="gauge-value">—</div><div class="gauge-unit">км</div></div></div><div class="gauge-label">ЗАПАС ХОДА</div><div class="gauge-state">нет данных</div></div>
 <div class="gauge-wrap"><div class="gauge"><div class="gauge-inner"><div class="gauge-value">—</div><div class="gauge-unit">В</div></div></div><div class="gauge-label">АКБ</div><div class="gauge-state">нет данных</div></div>
 </div></div>
-<div class="tiles"><div class="tile"><div class="ico">🔐</div><h3>Охрана</h3><p>StarLine S96<br>Не подключена</p></div><div class="tile"><div class="ico">🩺</div><h3>Диагностика</h3><p>OBD-II адаптер<br>Не подключён</p></div><div class="tile wide"><div class="ico">🚘</div><h3>Автомобиль</h3><p>BMW 120i • B38 1.5 л • кузов F52 • 2021 год</p></div><button class="tile" data-go="maintenance-plan" style="text-align:left;color:inherit;font:inherit"><div class="ico">🛠️</div><h3>План обслуживания</h3><p>Напоминания по пробегу и дате</p></button><button class="tile" data-go="fuel-log" style="text-align:left;color:inherit;font:inherit"><div class="ico">⛽</div><h3>Журнал заправок</h3><p>Расход, пробег и расходы на топливо</p></button><button class="tile" data-go="engine-audio" style="text-align:left;color:inherit;font:inherit"><div class="ico">🎙️</div><h3>Звук двигателя</h3><p>Запись и акустический разбор B38</p></button><button class="tile" data-go="garage-assistant" style="text-align:left;color:inherit;font:inherit"><div class="ico">🧠</div><h3>BMW Assistant</h3><p>Симптомы, ошибки и журнал проблем</p></button><button class="tile" data-go="smart-garage" style="text-align:left;color:inherit;font:inherit"><div class="ico">🧰</div><h3>Умный гараж</h3><p>VIN, комплектация, детали и аксессуары</p></button><button class="tile" data-go="vehicle-stats" style="text-align:left;color:inherit;font:inherit"><div class="ico">📈</div><h3>Статистика авто</h3><p>Пробег, расходы и стоимость километра</p></button><button class="tile" data-go="finance" style="text-align:left;color:inherit;font:inherit"><div class="ico">💳</div><h3>Финансы BMW</h3><p>Все расходы, категории и статистика</p></button><button class="tile" data-go="parking" style="text-align:left;color:inherit;font:inherit"><div class="ico">📍</div><h3>Parking Memory</h3><p>Место парковки, фото и заметки</p></button><button class="tile" data-go="backup" style="text-align:left;color:inherit;font:inherit"><div class="ico">💾</div><h3>Резервная копия</h3><p>Сохранение и восстановление данных</p></button><button class="tile" data-go="security" style="text-align:left;color:inherit;font:inherit"><div class="ico">🔐</div><h3>Защита приложения</h3><p>PIN-код и автоматическая блокировка</p></button></div>
+<div class="tiles"><button class="tile" data-go="vehicle" style="text-align:left;color:inherit;font:inherit"><div class="ico">🚘</div><h3>Мой BMW</h3><p>Автомобиль и обслуживание</p></button><button class="tile" data-go="alarm" style="text-align:left;color:inherit;font:inherit"><div class="ico">🔐</div><h3>StarLine</h3><p>Состояние системы охраны</p></button></div>
 <div class="note">Демонстрационный интерфейс. Круговые шкалы пока не получают данные от автомобиля. Показания появятся после подключения источников данных.</div></section>
 
 <section id="vehicle" class="section"><h1>Мой BMW</h1><div class="sub">BMW 120i • B38 1.5 л • F52 • 2021</div>
@@ -185,13 +185,20 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 </div>
 <div class="vehicle-specs"><div class="spec"><small>ДВИГАТЕЛЬ</small><strong>Бензин • B38 • 1.5 л</strong></div><div class="spec"><small>КУЗОВ</small><strong>F52 • Sedan</strong></div><div class="spec"><small>СИГНАЛИЗАЦИЯ</small><strong>StarLine S96</strong></div><div class="spec"><small>СВЯЗЬ С АВТО</small><strong style="color:#f0bb60">Не подключена</strong></div></div>
 <h2 style="font-size:16px;margin:20px 2px 10px">Быстрые действия</h2>
+<h2 style="font-size:16px;margin:20px 2px 10px">Функции автомобиля</h2>
+<p class="muted" style="margin:0 2px 12px">Все инструменты собраны здесь — без отдельных дублирующих вкладок.</p>
 <div class="quick-actions">
-<button class="quick-action" data-go="alarm"><span class="qa-icon">🔐</span><span><b>Охрана StarLine</b><small>Открыть управление</small></span></button>
-<button class="quick-action" data-go="health"><span class="qa-icon">♥</span><span><b>Здоровье BMW</b><small>Состояние систем</small></span></button>
-<button class="quick-action" data-go="diagnostics"><span class="qa-icon">⌕</span><span><b>Диагностика</b><small>Ошибки и проверки</small></span></button>
-<button class="quick-action" data-go="trips"><span class="qa-icon">↗</span><span><b>Поездки</b><small>История маршрутов</small></span></button>
-<button class="quick-action" data-go="home"><span class="qa-icon">◉</span><span><b>Приборная панель</b><small>Топливо и показатели</small></span></button>
-<button class="quick-action" data-go="maintenance-plan"><span class="qa-icon">🛠</span><span><b>План обслуживания</b><small>Контроль сроков и пробега</small></span></button><button class="quick-action" data-go="fuel-log"><span class="qa-icon">⛽</span><span><b>Журнал заправок</b><small>Расход и стоимость топлива</small></span></button><button class="quick-action" data-go="parking"><span class="qa-icon">📍</span><span><b>Место парковки</b><small>Сохранить координаты и фото</small></span></button>
+<button class="quick-action" data-go="health"><span class="qa-icon">♥</span><span><b>Состояние BMW</b><small>АКБ, двигатель и системы</small></span></button>
+<button class="quick-action" data-go="diagnostics"><span class="qa-icon">⌕</span><span><b>Диагностика</b><small>OBD-II и журнал ошибок</small></span></button>
+<button class="quick-action" data-go="maintenance-plan"><span class="qa-icon">🛠</span><span><b>Обслуживание</b><small>ТО и напоминания</small></span></button>
+<button class="quick-action" data-go="fuel-log"><span class="qa-icon">⛽</span><span><b>Топливо</b><small>Заправки и расход</small></span></button>
+<button class="quick-action" data-go="finance"><span class="qa-icon">₽</span><span><b>Расходы</b><small>Затраты на автомобиль</small></span></button>
+<button class="quick-action" data-go="smart-garage"><span class="qa-icon">🧰</span><span><b>Гараж и детали</b><small>Комплектация и записи</small></span></button>
+<button class="quick-action" data-go="parking"><span class="qa-icon">📍</span><span><b>Парковка</b><small>Сохранённое место</small></span></button>
+<button class="quick-action" data-go="engine-audio"><span class="qa-icon">🎙</span><span><b>Звук двигателя</b><small>Запись и анализ сигнала</small></span></button>
+<button class="quick-action" data-go="garage-assistant"><span class="qa-icon">🧠</span><span><b>Помощник BMW</b><small>Симптомы и заметки</small></span></button>
+<button class="quick-action" data-go="vehicle-stats"><span class="qa-icon">▥</span><span><b>Статистика</b><small>Пробег и стоимость</small></span></button>
+<button class="quick-action" data-go="backup"><span class="qa-icon">↗</span><span><b>Резервная копия</b><small>Сохранение данных</small></span></button>
 </div>
 <p class="note">Изображение автомобиля стилизованное. Быстрые действия открывают разделы приложения; команды управления автомобилем пока не отправляются.</p>
 </section>
@@ -367,7 +374,7 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 <p class="note">SMS-вход пока не активен: для реальной отправки и проверки кода нужно подключить защищённый сервер и SMS-провайдера. Кнопка не отправляет сообщения, а сохранение номера в профиле не является авторизацией.</p></div>
 <div class="panel"><h2>BMW F52 Control</h2><div class="garage-spec"><span>Автомобиль</span><b>BMW F52 120i</b></div><div class="garage-spec"><span>Двигатель</span><b>B38 · 1.5 л</b></div><div class="garage-spec"><span>Сигнализация</span><b>StarLine S96</b></div></div></section>
 </main>
-<nav><button class="active" data-page="home"><span>⌂</span>Главная</button><button data-page="vehicle"><span>🚘</span>Авто</button><button data-page="health"><span>♥</span>Здоровье</button><button data-page="alarm"><span>◈</span>StarLine</button><button data-page="diagnostics"><span>⌕</span>Диагностика</button><button data-page="trips"><span>↗</span>Поездки</button><button data-page="profile"><span>♙</span>Профиль</button></nav>
+<nav aria-label="Основное меню"><button class="active" data-page="home"><span>⌂</span>Главная</button><button data-page="vehicle"><span>🚘</span>Авто</button><button data-page="alarm"><span>◈</span>StarLine</button><button data-page="profile"><span>♙</span>Профиль</button></nav>
 <script>
 
 const buttons=[...document.querySelectorAll('nav button')];
