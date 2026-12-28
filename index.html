@@ -37,6 +37,24 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 .quick-action .qa-icon{width:34px;height:34px;display:grid;place-items:center;background:#17395b;border-radius:11px;color:#74bdff;font-size:18px;flex:none}
 .quick-action b{display:block;font-size:12px}.quick-action small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 .quick-action:active{transform:scale(.98);border-color:#168bff}
+
+.service-summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.service-form{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.service-form label{display:flex;flex-direction:column;gap:6px;color:#aebed0;font-size:11px}
+.service-form input,.service-form select,.service-form textarea{width:100%;min-width:0;background:#091321;border:1px solid #2a4058;border-radius:10px;padding:11px;color:#f4f7fb;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;outline:none}
+.service-form input:focus,.service-form select:focus,.service-form textarea:focus{border-color:#168bff}
+.service-full{grid-column:1/-1}
+.service-save{grid-column:1/-1;border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#0877df,#168bff);color:white;font-weight:700;font-size:14px}
+.service-list-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.service-list-head h3{font-size:15px;margin:0}
+.service-clear{background:transparent;color:#8fc5fa;border:1px solid #31516f;border-radius:9px;padding:7px 10px;font-size:11px}
+.service-entry{background:#0b1421;border:1px solid #263a50;border-radius:13px;padding:13px;margin:9px 0}
+.service-entry-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.service-entry strong{font-size:13px}.service-entry small{color:#91a1b5;font-size:11px}
+.service-entry p{font-size:12px;color:#c0ccda;line-height:1.45;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.service-entry-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.service-delete{background:transparent;border:1px solid #68404a;color:#ff9da8;border-radius:8px;padding:6px 9px;font-size:11px}
+@media(max-width:360px){.service-form{grid-template-columns:1fr}.service-full,.service-save{grid-column:auto}}
 </style></head>
 <body>
 <header><div class="brand"><b>BMW F52 CONTROL</b>VEHICLE COMPANION</div><div class="status">DEMO MODE</div></header>
@@ -121,7 +139,24 @@ nav button{background:none;border:0;color:#8495aa;font-size:10px;padding:5px 7px
 </div>
 <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Электросистема и АКБ</h2><span class="pill" style="margin:0">НЕТ ДАННЫХ</span></div><p class="muted">Напряжение, динамика заряда и признаки разряда будут доступны после подключения совместимого источника данных.</p></div>
 <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Двигатель и системы</h2><span class="pill" style="margin:0">OBD-II</span></div><p class="muted">Считывание кодов неисправностей, параметры двигателя и их расшифровка появятся после выбора и подключения OBD-II адаптера.</p></div>
-<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Обслуживание BMW</h2><span class="pill" style="margin:0">НЕ ЗАПОЛНЕНО</span></div><p class="muted">Здесь будет персональная история ТО: дата, пробег, работы, запчасти и расходы. Напоминания будут рассчитываться по внесённым записям.</p></div>
+<div class="panel" id="service-book">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>История обслуживания BMW</h2><span class="pill" id="service-count" style="margin:0">0 ЗАПИСЕЙ</span></div>
+<p class="muted">Добавляй замену масла, фильтров, ремонт и другие работы. Записи сохраняются локально на этом устройстве.</p>
+<div class="service-summary"><div class="spec"><small>ПОСЛЕДНИЙ ПРОБЕГ</small><strong id="service-last-mileage">—</strong></div><div class="spec"><small>ВСЕГО ЗАТРАТ</small><strong id="service-total-cost">0 ₽</strong></div></div>
+<form id="service-form" class="service-form">
+<label>Дата обслуживания<input id="service-date" type="date" required></label>
+<label>Пробег, км<input id="service-mileage" type="number" min="0" step="1" inputmode="numeric" placeholder="Например, 85000" required></label>
+<label>Вид работ<select id="service-type" required><option value="ТО">Плановое ТО</option><option value="Масло и фильтры">Масло и фильтры</option><option value="Тормоза">Тормозная система</option><option value="Подвеска">Подвеска и рулевое</option><option value="Двигатель">Двигатель</option><option value="Электрика">Электрика</option><option value="Ремонт">Ремонт</option><option value="Другое">Другое</option></select></label>
+<label>Что сделано<input id="service-work" type="text" maxlength="120" placeholder="Например, замена масла" required></label>
+<label>Запчасти и материалы<input id="service-parts" type="text" maxlength="160" placeholder="Марка масла, фильтры и т. п."></label>
+<label>Стоимость, ₽<input id="service-cost" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+<label class="service-full">Комментарий<textarea id="service-notes" rows="2" maxlength="400" placeholder="Сервис, номер заказ-наряда, примечания"></textarea></label>
+<button class="service-save" type="submit">＋ Сохранить обслуживание</button>
+</form>
+<div class="service-list-head"><h3>Записи</h3><button type="button" class="service-clear" id="service-export">Экспорт CSV</button></div>
+<div id="service-list" class="service-list"><p class="muted">Записей пока нет. Добавь первое обслуживание выше.</p></div>
+<p class="note">Данные хранятся в памяти браузера на этом iPhone. Очистка данных сайта или удаление приложения может удалить записи. Это не облачная копия и не данные, полученные напрямую из BMW.</p>
+</div>
 <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Контроль посторонних шумов</h2><span class="pill" style="margin:0">ПРОТОТИП</span></div><p class="muted">Планируемый модуль анализа аудиозаписи. Он сможет предложить возможные направления проверки, но не заменит осмотр и профессиональную диагностику.</p></div>
 <p class="note">Важно: сейчас это интерфейс будущего модуля. Он не подключён к блокам BMW, не считывает реальные параметры и не определяет неисправности.</p>
 </section>
@@ -137,4 +172,46 @@ function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classLi
 buttons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+
+const SERVICE_KEY='bmwF52ControlServiceLogV1';
+const serviceForm=document.getElementById('service-form');
+if(serviceForm){
+ const byId=id=>document.getElementById(id);
+ const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(n)+' ₽';
+ const readLog=()=>{try{const v=JSON.parse(localStorage.getItem(SERVICE_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+ let serviceLog=readLog();
+ byId('service-date').value=new Date().toLocaleDateString('en-CA');
+ const persist=()=>{try{localStorage.setItem(SERVICE_KEY,JSON.stringify(serviceLog));return true}catch(e){alert('Не удалось сохранить данные. Проверь свободное место и настройки браузера.');return false}};
+ const renderLog=()=>{
+  byId('service-count').textContent=serviceLog.length+' ЗАПИСЕЙ';
+  const latest=[...serviceLog].sort((a,b)=>b.mileage-a.mileage)[0];
+  byId('service-last-mileage').textContent=latest?new Intl.NumberFormat('ru-RU').format(latest.mileage)+' км':'—';
+  byId('service-total-cost').textContent=money(serviceLog.reduce((s,x)=>s+(Number(x.cost)||0),0));
+  const list=byId('service-list');
+  if(!serviceLog.length){list.innerHTML='<p class="muted">Записей пока нет. Добавь первое обслуживание выше.</p>';return}
+  list.innerHTML=[...serviceLog].sort((a,b)=>b.date.localeCompare(a.date)||b.created-b.created).map(x=>{
+   const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+   const date=new Date(x.date+'T12:00:00').toLocaleDateString('ru-RU');
+   return '<article class="service-entry"><div class="service-entry-top"><div><strong>'+esc(x.type)+' · '+esc(x.work)+'</strong><br><small>'+date+' · '+new Intl.NumberFormat('ru-RU').format(x.mileage)+' км</small></div><strong>'+money(Number(x.cost)||0)+'</strong></div>'+(x.parts?'<p><b>Материалы:</b> '+esc(x.parts)+'</p>':'')+(x.notes?'<p>'+esc(x.notes)+'</p>':'')+'<div class="service-entry-actions"><button type="button" class="service-delete" data-delete="'+esc(x.id)+'">Удалить запись</button></div></article>'
+  }).join('');
+  list.querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',()=>{if(confirm('Удалить эту запись обслуживания?')){serviceLog=serviceLog.filter(x=>x.id!==btn.dataset.delete);if(persist())renderLog()}}));
+ };
+ serviceForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const mileage=Number(byId('service-mileage').value),cost=Number(byId('service-cost').value||0),date=byId('service-date').value;
+  if(!date||!Number.isFinite(mileage)||mileage<0||!byId('service-work').value.trim()||!Number.isFinite(cost)||cost<0){alert('Проверь дату, пробег, работу и стоимость.');return}
+  if(serviceLog.some(x=>x.date===date&&x.mileage===mileage&&x.work===byId('service-work').value.trim())){alert('Похоже, такая запись уже есть.');return}
+  serviceLog.push({id:String(Date.now())+Math.random().toString(36).slice(2,7),created:Date.now(),date,mileage,type:byId('service-type').value,work:byId('service-work').value.trim(),parts:byId('service-parts').value.trim(),cost,notes:byId('service-notes').value.trim()});
+  if(persist()){serviceForm.reset();byId('service-date').value=new Date().toLocaleDateString('en-CA');renderLog()}
+ });
+ byId('service-export').addEventListener('click',()=>{
+  if(!serviceLog.length){alert('Пока нечего экспортировать.');return}
+  const cols=['Дата','Пробег, км','Тип работ','Что сделано','Запчасти','Стоимость, ₽','Комментарий'];
+  const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=serviceLog.map(x=>[x.date,x.mileage,x.type,x.work,x.parts,x.cost,x.notes].map(quote).join(';'));
+  const blob=new Blob(['\ufeff'+[cols.map(quote).join(';'),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BMW-F52-service-history.csv';a.click();URL.revokeObjectURL(url);
+ });
+ renderLog();
+}
 </script></body></html>
