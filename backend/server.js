@@ -10,8 +10,8 @@ const SMSRU_API_ID = process.env.SMSRU_API_ID;
 const JWT_SECRET = process.env.JWT_SECRET;
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://bmwf52control.github.io";
 
-if (!SMSRU_API_ID || !JWT_SECRET || JWT_SECRET.length < 32) {
-  console.error("Missing SMSRU_API_ID or a JWT_SECRET of at least 32 characters.");
+if (JWT_SECRET && JWT_SECRET.length < 32) {
+  console.error("JWT_SECRET must be at least 32 characters when configured.");
   process.exit(1);
 }
 
@@ -67,6 +67,10 @@ function signToken(payload) {
 app.get("/health", (_req, res) => res.json({ ok: true, service: "bmw-f52-control-auth" }));
 
 app.post("/api/auth/send-code", sendLimiter, async (req, res) => {
+  if (!SMSRU_API_ID) {
+    return res.status(503).json({ error: "Временный режим: отправка SMS пока не настроена." });
+  }
+
   const phone = normalizePhone(req.body?.phone);
   if (!phone) return res.status(400).json({ error: "Введите корректный российский номер телефона." });
 
@@ -115,6 +119,10 @@ app.post("/api/auth/send-code", sendLimiter, async (req, res) => {
 });
 
 app.post("/api/auth/verify-code", verifyLimiter, (req, res) => {
+  if (!JWT_SECRET) {
+    return res.status(503).json({ error: "Авторизация временно отключена до настройки защищённых ключей." });
+  }
+
   const phone = normalizePhone(req.body?.phone);
   const code = String(req.body?.code || "").trim();
   if (!phone || !/^\d{6}$/.test(code)) {
